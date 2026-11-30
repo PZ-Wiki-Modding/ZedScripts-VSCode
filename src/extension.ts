@@ -138,9 +138,11 @@ export async function activate(context: vscode.ExtensionContext) {
         clientOptions,
     );
     registerNotification(client);
+    registerCommands(client, context);
     
     context.subscriptions.push(client);
     await client.start(); // start the protocol
+    // client.restart();
 }
 
 
@@ -218,6 +220,15 @@ function registerNotification(client: LanguageClient) {
             // const fileCount = params.file_count;
             ZSI.setState(State.RELOADING_DIAGNOSTICS);
         }
+    );
+}
+
+function registerCommands(client: LanguageClient, context: vscode.ExtensionContext) {
+    context.subscriptions.push(
+        vscode.commands.registerCommand("zedserver.restart", () => {
+            ZSI.setState(State.RESTARTING);
+            client.restart();
+        })
     );
 }
 

@@ -16,6 +16,7 @@ export enum State {
     LOADING_LIBRARIES,
     RELOADING_DIAGNOSTICS,
     RUNNING,
+    RESTARTING,
 }
 
 
@@ -83,8 +84,12 @@ export class ZedScriptsInterface {
             },
             [State.RUNNING]: {
                 text: "$(check) ZedScripts",
-            }
-        }
+            },
+            [State.RESTARTING]: {
+                text: "$(sync~spin) ZedScripts: restarting...",
+                color: new vscode.ThemeColor("statusBarItem.warningBackground"),
+            },
+        };
         return configs[this.state];
     }
 
