@@ -3,6 +3,9 @@
 
 ## [Unreleased]
 
+## [1.2.6] - 2026/12/04
+- Bump LSP version (1.6.0)
+
 ## [1.2.5] - 2026/10/28
 - Bump LSP version (1.5.1)
 
@@ -53,7 +56,9 @@ Created by [@SimKDT]. Provided by [@PZ-Wiki-Modding] and based on the initial [Z
 
 
 
-[unreleased]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/compare/v1.2.4...HEAD
+[unreleased]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/compare/v1.2.6...HEAD
+[1.2.6]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.6
+[1.2.5]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.5
 [1.2.4]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.4
 [1.2.3]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.3
 [1.2.2]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.2

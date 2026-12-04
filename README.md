@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/github/license/PZ-Wiki-Modding/ZedScripts-VSCode?label=License)](LICENSE)
 ![Code Size](https://img.shields.io/github/languages/code-size/PZ-Wiki-Modding/ZedScripts-VSCode?label=Code%20Size)
-[![ZedScripts LSP Version](https://img.shields.io/badge/ZedScripts%20LSP-1.5.1-orange?logo=pypi)](https://pypi.org/project/ZedScripts/1.5.1/)
+[![ZedScripts LSP Version](https://img.shields.io/badge/ZedScripts%20LSP-1.6.0-orange?logo=pypi)](https://pypi.org/project/ZedScripts/1.6.0/)
 
 A Visual Studio Code extension which implements the [ZedScripts Language Server Protocol](https://github.com/PZ-Wiki-Modding/ZedScripts-LSP).
 
