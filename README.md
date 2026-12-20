@@ -18,7 +18,7 @@ To do that, use the following to have an active linking to the package containin
 ```bash
 uv venv .venv
 source .venv/bin/activate # linux specific
-uv pip install /path/to/ZedScripts-LSP[debug,debug,build,test,pygments] -e /path/to/ZedScripts-LSP
+pip install -e ../ZedScripts-LSP[debug,debug,build,test,pygments]
 ```
 
 ## License
