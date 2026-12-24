@@ -190,7 +190,7 @@ function registerNotification(client: LanguageClient) {
                 case WorkspaceType.PROJECT:
                     ZSI.setUri(uri);
                     ZSI.setWorkspaceIndex(index);
-                    if (fileCount !== null) {
+                    if (fileCount) {
                         ZSI.setWorkspaceFileCount(fileCount);
                     }
                     ZSI.setState(State.LOADING_WORKSPACES);
@@ -198,7 +198,7 @@ function registerNotification(client: LanguageClient) {
                 case WorkspaceType.LIBRARY:
                     ZSI.setUri(uri);
                     ZSI.setLibrariesIndex(index);
-                    if (fileCount !== null) {
+                    if (fileCount) {
                         ZSI.setLibrariesFileCount(fileCount);
                     }
                     ZSI.setState(State.LOADING_LIBRARIES);
