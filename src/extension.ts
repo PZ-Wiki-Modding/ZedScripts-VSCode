@@ -225,9 +225,10 @@ function registerNotification(client: LanguageClient) {
 
 function registerCommands(client: LanguageClient, context: vscode.ExtensionContext) {
     context.subscriptions.push(
-        vscode.commands.registerCommand("zedserver.restart", () => {
+        vscode.commands.registerCommand("zedserver.restart", async () => {
             ZSI.setState(State.RESTARTING);
-            client.restart();
+
+            await client.restart();
         })
     );
 }
