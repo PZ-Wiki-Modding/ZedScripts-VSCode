@@ -104,9 +104,13 @@ export class ZedScriptsInterface {
         return configs[this.state];
     }
 
+    getCommandsTooltip(): string {
+        return "[$(debug-restart) Restart](command:zedserver.restart)";
+    }
+
 
     private createTooltip(): vscode.MarkdownString {
-        const tooltip = new vscode.MarkdownString();
+        const tooltip = new vscode.MarkdownString(undefined, true);
         tooltip.isTrusted = true;
 
         switch (this.state) {
@@ -133,6 +137,7 @@ export class ZedScriptsInterface {
         tooltip.appendMarkdown(`\n\n-----\n\n`);
         const binaryReleaseLink = getBinaryRelease(LSP_VERSION);
         tooltip.appendMarkdown(`\n\n*LSP Version: [${LSP_VERSION}](${binaryReleaseLink})*`);
+        tooltip.appendMarkdown(`\n\n${this.getCommandsTooltip()}`);
 
 
         // tooltip.appendMarkdown("Hello World!");
@@ -166,6 +171,16 @@ export class ZedScriptsInterface {
     setState(state: State): void {
         this.state = state;
         this.updateStatusBar();
+    }
+
+    resetInterface(): void {
+        this._progress = 0;
+        this._workspaceCount = 0;
+        this._workspaceNumber = 0;
+        this._workspaceFileCount = 0;
+        this._librariesCount = 0;
+        this._librariesNumber = 0;
+        this._librariesFileCount = 0;
     }
 
     setProgress(progress: number): void {
