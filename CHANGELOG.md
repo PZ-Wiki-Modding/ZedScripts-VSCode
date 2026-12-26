@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026/12/26
+- Ability to restart the LSP from the ZedScripts interface
+- Bump LSP version (1.7.0)
+
 ## [1.2.7] - 2026/12/05
 - Bump LSP version (1.6.1)
 
@@ -59,7 +63,8 @@ Created by [@SimKDT]. Provided by [@PZ-Wiki-Modding] and based on the initial [Z
 
 
 
-[unreleased]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/compare/v1.2.7...HEAD
+[unreleased]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.3.0
 [1.2.7]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.7
 [1.2.6]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.6
 [1.2.5]: https://github.com/PZ-Wiki-Modding/ZedScripts-VSCode/releases/tag/v1.2.5
