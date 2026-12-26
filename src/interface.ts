@@ -162,6 +162,16 @@ export class ZedScriptsInterface {
         this.updateStatusBar();
     }
 
+    resetInterface(): void {
+        this._progress = 0;
+        this._workspaceCount = 0;
+        this._workspaceNumber = 0;
+        this._workspaceFileCount = 0;
+        this._librariesCount = 0;
+        this._librariesNumber = 0;
+        this._librariesFileCount = 0;
+    }
+
     setProgress(progress: number): void {
         this._progress = progress;
     }
