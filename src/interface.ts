@@ -58,6 +58,7 @@ export class ZedScriptsInterface {
         if (
             this._workspaceFileCount == 0
             && this._workspaceCount == this._workspaceNumber
+            && process.env.ZEDSCRIPTS_DEBUG_MODE === "0"
         ) {
             this.statusBar.hide();
             return;
