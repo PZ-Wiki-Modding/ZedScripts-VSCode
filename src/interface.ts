@@ -52,7 +52,18 @@ export class ZedScriptsInterface {
         // update tooltip
         this.statusBar.tooltip = this.createTooltip();
 
-        this.statusBar.show();
+        // if we finished loading the workspace and there are no
+        // files in it, then ZedScripts is currently useless in the 
+        // workspace, so we just hide the interface
+        if (
+            this._workspaceFileCount == 0
+            && this._workspaceCount == this._workspaceNumber
+        ) {
+            this.statusBar.hide();
+            return;
+        } else {
+            this.statusBar.show();
+        }
     }
 
     initializeStatusBar(): vscode.StatusBarItem {
