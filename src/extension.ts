@@ -1,25 +1,23 @@
 import * as vscode from 'vscode';
 import { 
-    LanguageClient, 
     TransportKind,
     ServerOptions,
     LanguageClientOptions,
 } from "vscode-languageclient/node";
 
-import { log, log_debug } from './logger';
+import { log_debug } from './logger';
 import { 
     LANG_ZEDSCRIPTS, 
     globalConfigDir, 
     CONFIGURATION_FILE_NAME,
 } from "./project";
-import { reopenFile } from "./utils";
-import * as Notifications from "./notifications";
+import { ZedClient } from './client';
 import { ensureLSPBinary } from "./lsp";
-import { ZedScriptsInterface, State } from "./interface";
-import { WorkspaceType } from "./stubs";
+import { ZedScriptsInterface } from "./interface";
 import { getLSPVersion } from "./configs";
 
 export let ZSI: ZedScriptsInterface;
+export let client: ZedClient;
 
 export async function activate(context: vscode.ExtensionContext) {
     const useSource = process.env.ZEDSCRIPTS_USE_SOURCE === "1";
@@ -131,107 +129,17 @@ export async function activate(context: vscode.ExtensionContext) {
     };
 
     // register the client/server communication
-    const client = new LanguageClient(
-        "zedserver",
-        "ZedServer",
-        serverOptions,
-        clientOptions,
-    );
-    registerNotification(client);
-    registerCommands(client, context);
-    
-    context.subscriptions.push(client);
+    client = new ZedClient(
+        context, ZSI, 
+        clientOptions, serverOptions
+    )
+
     await client.start(); // start the protocol
-    // client.restart();
-}
-
-
-function registerNotification(client: LanguageClient) {
-    client.onNotification(Notifications.ZedNotification.SET_ZEDSCRIPTS, 
-        (params: Notifications.SET_ZEDSCRIPTS_PARAMS) => {
-            const uri = params.uri;
-            const file = vscode.workspace.textDocuments.find(doc => doc.uri.toString() === uri);
-            if (file) {
-                reopenFile(file);
-            }
-        }
-    );
-
-    client.onNotification(Notifications.ZedNotification.SET_PROGRESS, 
-        (params: Notifications.SET_PROGRESS_PARAMS) => {
-            log(`Progress updated: ${params.progress.toPrecision(3)}`);
-            ZSI.setProgress(params.progress);
-            ZSI.updateStatusBar();
-        }
-    );
-    client.onNotification(Notifications.ZedNotification.SET_WORKSPACE_COUNT, 
-        (params: Notifications.SET_WORKSPACE_COUNT_PARAMS) => {
-            log(`Workspace count updated: ${params.count}`);
-            ZSI.setWorkspaceCount(params.count);
-            ZSI.updateStatusBar();
-        }
-    );
-    client.onNotification(Notifications.ZedNotification.SET_LIBRARIES_COUNT, 
-        (params: Notifications.SET_LIBRARIES_COUNT_PARAMS) => {
-            log(`Libraries count updated: ${params.count}`);
-            ZSI.setLibrariesCount(params.count);
-            ZSI.updateStatusBar();
-        }
-    );
-
-    client.onNotification(Notifications.ZedNotification.LOADING_DOCUMENTS, 
-        (params: Notifications.LOADING_DOCUMENTS_PARAMS) => {
-            log(`Loading documents: ${JSON.stringify(params)}`);
-            const uri = vscode.Uri.parse(params.uri);
-            const index = params.index;
-            const workspaceType = params.workspace_type;
-            const fileCount = params.file_count;
-            switch (workspaceType) {
-                case WorkspaceType.PROJECT:
-                    ZSI.setUri(uri);
-                    ZSI.setWorkspaceIndex(index);
-                    if (fileCount) {
-                        ZSI.setWorkspaceFileCount(fileCount);
-                    }
-                    ZSI.setState(State.LOADING_WORKSPACES);
-                    break;
-                case WorkspaceType.LIBRARY:
-                    ZSI.setUri(uri);
-                    ZSI.setLibrariesIndex(index);
-                    if (fileCount) {
-                        ZSI.setLibrariesFileCount(fileCount);
-                    }
-                    ZSI.setState(State.LOADING_LIBRARIES);
-                    break;
-            }
-        }
-    );
-    client.onNotification(Notifications.ZedNotification.LOADING_DOCUMENTS_DONE, () => {
-        log(`ZedServer loading documents done`);
-        ZSI.setState(State.RUNNING);
-    });
-
-    client.onNotification(Notifications.ZedNotification.RELOADING_DIAGNOSTICS, 
-        (params: Notifications.RELOADING_DIAGNOSTICS_PARAMS) => {
-            log(`Reloading diagnostics: ${JSON.stringify(params)}`);
-            // const uri = vscode.Uri.parse(params.uri);
-            // const index = params.index;
-            // const workspaceType = params.workspace_type;
-            // const fileCount = params.file_count;
-            ZSI.setState(State.RELOADING_DIAGNOSTICS);
-        }
-    );
-}
-
-function registerCommands(client: LanguageClient, context: vscode.ExtensionContext) {
-    context.subscriptions.push(
-        vscode.commands.registerCommand("zedserver.restart", async () => {
-            ZSI.setState(State.RESTARTING);
-
-            await client.restart();
-        })
-    );
 }
 
 // This method is called when your extension is deactivated
-export function deactivate() {}
+export async function deactivate() {
+    if (client) {
+        await client.shutdown();
+    }
+}
