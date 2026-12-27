@@ -1,5 +1,5 @@
 .ONESHELL:
-.PHONY: help build test package release
+.PHONY: help build test package pat release
 
 SHELL := /bin/bash
 UPDATE_TYPE ?= patch# can be "patch", "minor" or "major"
@@ -21,7 +21,7 @@ package:
 	vsce package
 
 pat:
-	vsce verify-pat simkdt
+	vsce verify-pat
 
 # test:
 # 	npx @vscode/test-cli
